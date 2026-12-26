@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090d16" />
+  <title>CHRONO-FORGE — L'Atelier des Temps Brisés</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/menu.css" />
+  <link rel="stylesheet" href="./css/game.css" />
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- Arrière-plan animé commun -->
+    <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- ÉCRAN : MENU PRINCIPAL -->
+    <section id="screen-menu" class="screen screen--active" aria-label="Menu principal">
+      <header class="hero-header">
+        <div class="badge-edition">ULTIMATE GAME CHALLENGE • ÉDITION AUTONOME</div>
+        <h1 class="game-title">
+          <span class="game-title__sub">L'ATELIER DES TEMPS BRISÉS</span>
+          <span class="game-title__main">CHRONO-FORGE</span>
+        </h1>
+        <p class="game-tagline">
+          Accordez les fréquences temporelles, ancrez les Relais d'Éther et empêchez la Fracture d'engloutir le temps.
+        </p>
+      </header>
+
+      <div class="menu-layout">
+        <nav class="menu-primary" aria-label="Navigation principale">
+          <button id="btn-play" class="btn btn--primary btn--lg" type="button">
+            <span class="btn__icon">▶</span>
+            <span>JOUER</span>
+          </button>
+          <button id="btn-modes" class="btn btn--secondary" type="button">
+            <span class="btn__icon">❖</span>
+            <span>MODES &amp; SECTEURS</span>
+          </button>
+          <button id="btn-upgrades" class="btn btn--secondary" type="button">
+            <span class="btn__icon">✦</span>
+            <span>FORGE &amp; AMÉLIORATIONS</span>
+          </button>
+          <button id="btn-howto" class="btn--ghost" type="button">
+            <span class="btn__icon">?</span>
+            <span>GUIDE &amp; COMMANDES</span>
+          </button>
+          <div class="menu-row-split">
+            <button id="btn-stats" class="btn btn--ghost" type="button">STATISTIQUES</button>
+            <button id="btn-settings" class="btn--ghost" type="button">PARAMÈTRES</button>
+          </div>
+        </nav>
+
+        <aside class="menu-summary-card" aria-label="Résumé de progression">
+          <div class="summary-header">
+            <span class="summary-label">CHRONIQUE ACTUELLE</span>
+            <span id="menu-rank-badge" class="pill pill--gold">Apprenti d'Éther</span>
+          </div>
+          <div class="summary-stats">
+            <div class="stat-box">
+              <span class="stat-box__value" id="menu-ether-shards">0</span>
+              <span class="stat-box__label">Éclats d'Éther</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box__value" id="menu-best-score">0</span>
+              <span class="stat-box__label">Record Global</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box__value" id="menu-sectors-cleared">0 / 4</span>
+              <span class="stat-box__label">Secteurs Maîtrisés</span>
+            </div>
+          </div>
+          <div class="challenges-preview">
+            <h2 class="mini-heading">Défis en cours</h2>
+            <ul id="menu-challenges-list" class="challenge-list"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ÉCRAN : MODES & SECTEURS -->
+    <section id="screen-modes" class="screen" aria-label="Modes et Secteurs">
+      <div class="screen-topbar">
+        <button class="btn btn--ghost btn--back" data-target="screen-menu" type="button">← Retour</button>
+        <h2 class="screen-title">Modes de Jeu &amp; Secteurs</h2>
+        <div class="ether-pill">✦ <span id="modes-ether-count">0</span> Éclats</div>
+      </div>
+
+      <div class="modes-grid" id="modes-container"></div>
+
+      <h3 class="section-subtitle">Sélection du Secteur (Campagne)</h3>
+      <div class="sectors-grid" id="sectors-container"></div>
+    </section>
+
+    <!-- ÉCRAN : FORGE & AMÉLIORATIONS -->
+    <section id="screen-upgrades" class="screen" aria-label="Améliorations permanentes">
+      <div class="screen-topbar">
+        <button class="btn btn--ghost btn--back" data-target="screen-menu" type="button">← Retour</button>
+        <h2 class="screen-title">Forge Permanente d'Éther</h2>
+        <div class="ether-pill">✦ <span id="upgrades-ether-count">0</span> Éclats</div>
+      </div>
+      <p class="screen-lead">
+        Investissez vos Éclats d'Éther pour renforcer durablement votre atelier dans tous les modes.
+      </p>
+      <div id="upgrades-grid" class="upgrades-grid"></div>
+    </section>
+
+    <!-- ÉCRAN : GUIDE & COMMANDES -->
+    <section id="screen-howto" class="screen" aria-label="Guide et Commandes">
+      <div class="screen-topbar">
+        <button class="btn btn--ghost btn--back" data-target="screen-menu" type="button">← Retour</button>
+        <h2 class="screen-title">Guide de l'Atelier &amp; Commandes</h2>
+        <span></span>
+      </div>
+
+      <div class="howto-grid">
+        <article class="info-card">
+          <h3>Principe du Gameplay</h3>
+          <p>
+            Des <strong>Fragments Temporels</strong> circulent sur les rails vers le <strong>Noyau Central</strong>.
+            Chaque Fragment possède une fréquence : <strong>Aube</strong> (Cyan), <strong>Éclipse</strong> (Violet) ou <strong>Zénith</strong> (Or).
+          </p>
+          <p>
+            <strong>1. Accorder :</strong> Alignez la fréquence du Fragment avec la fréquence active (ou le Relais ciblé) pour le stabiliser et accumuler des points + de l'Éther.
+          </p>
+          <p>
+            <strong>2. Ancrer / Tremper :</strong> Cliquez ou appuyez sur un Fragment pour le canaliser vers un Relais ou le tremper dans le Brasier. Un Fragment non accordé qui atteint le Noyau augmente la <strong>Fracture</strong> et la <strong>Chaleur</strong>.
+          </p>
+          <p>
+            <strong>3. Impulsion Temporelle :</strong> Lorsque la jauge de Résonance est pleine, déclenchez une <strong>Impulsion</strong> pour ralentir le flux, purger la chaleur et stabiliser les Relais menacés.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h3>Commandes Clavier, Souris &amp; Tactile</h3>
+          <ul class="keybind-list">
+            <li><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> : Choisir fréquence <strong>Aube</strong>, <strong>Éclipse</strong> ou <strong>Zénith</strong></li>
+            <li><kbd>Clic</kbd> / <kbd>Toucher</kbd> sur Fragment : Stabiliser / Canaliser vers le Noyau</li>
+            <li><kbd>Espace</kbd> ou <kbd>Shift</kbd> : Déclencher l'<strong>Impulsion Temporelle</strong></li>
+            <li><kbd>Q</kbd> ou <kbd>R</kbd> : Purger la Chaleur du Brasier</li>
+            <li><kbd>Échap</kbd> ou <kbd>P</kbd> : Mettre en pause</li>
+          </ul>
+          <p class="hint-text">
+            Sur smartphone et tablette, les boutons de fréquence, de purge et d'Impulsion sont accessibles directement en bas de l'écran avec de larges zones tactiles.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ÉCRAN : STATISTIQUES & SAUVEGARDE -->
+    <section id="screen-stats" class="screen" aria-label="Statistiques et Sauvegarde">
+      <div class="screen-topbar">
+        <button class="btn btn--ghost btn--back" data-target="screen-menu" type="button">← Retour</button>
+        <h2 class="screen-title">Statistiques &amp; Sauvegarde</h2>
+        <span></span>
+      </div>
+
+      <div id="stats-grid" class="stats-grid"></div>
+
+      <div class="save-actions-card">
+        <h3>Gestion de la Sauvegarde (LocalStorage)</h3>
+        <p class="hint-text">
+          La sauvegarde s'effectue automatiquement à la fin de chaque partie, achat d'amélioration ou changement de paramètre. Vous pouvez aussi exporter ou importer un fichier JSON.
+        </p>
+        <div class="save-buttons">
+          <button id="btn-export-save" class="btn btn--secondary" type="button">Exporter JSON</button>
+          <button id="btn-import-save" class="btn--secondary" type="button">Importer JSON</button>
+          <input id="input-import-file" type="file" accept=".json,application/json" class="sr-only" />
+          <button id="btn-reset-save" class="btn btn--danger" type="button">Réinitialiser les données</button>
+        </div>
+        <textarea id="save-json-io" class="save-io" rows="4" placeholder="Collez ici un JSON de sauvegarde pour importer ou consultez l'export..."></textarea>
+        <button id="btn-apply-json-text" class="btn btn--ghost" type="button">Charger le JSON collé ci-dessus</button>
+        <p id="save-status-msg" class="status-msg" role="status"></p>
+      </div>
+    </section>
+
+    <!-- ÉCRAN : PARAMÈTRES -->
+    <section id="screen-settings" class="screen" aria-label="Paramètres">
+      <div class="screen-topbar">
+        <button class="btn btn--ghost btn--back" data-target="screen-menu" type="button">← Retour</button>
+        <h2 class="screen-title">Paramètres</h2>
+        <span></span>
+      </div>
+
+      <div class="settings-card">
+        <label class="setting-row">
+          <span>Effets sonores (Web Audio)</span>
+          <input id="setting-sfx" type="checkbox" checked />
+        </label>
+        <label class="setting-row">
+          <span>Musique ambiante générée</span>
+          <input id="setting-music" type="checkbox" checked />
+        </label>
+        <label class="setting-row">
+          <span>Volume général (<span id="setting-volume-val">70</span>%)</span>
+          <input id="setting-volume" type="range" min="0" max="100" value="70" />
+        </label>
+        <label class="setting-row">
+          <span>Particules &amp; effets visuels avancés</span>
+          <input id="setting-particles" type="checkbox" checked />
+        </label>
+        <label class="setting-row">
+          <span>Indicateurs de fréquence accessibles (symboles + couleurs)</span>
+          <input id="setting-colorblind" type="checkbox" checked />
+        </label>
+      </div>
+    </section>
+
+    <!-- ÉCRAN : GAMEPLAY -->
+    <section id="screen-game" class="screen screen--game" aria-label="Atelier en cours">
+      <header class="hud-top">
+        <div class="hud-group">
+          <div class="hud-metric">
+            <span class="hud-metric__label">SCORE</span>
+            <span id="hud-score" class="hud-metric__value">0</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-metric__label">COMBO</span>
+            <span id="hud-combo" class="hud-metric__value hud-metric__value--gold">x1.0</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-metric__label">ÉTHER</span>
+            <span id="hud-ether" class="hud-metric__value hud-metric__value--cyan">0</span>
+          </div>
+        </div>
+
+        <div class="hud-center-info">
+          <span id="hud-sector-label" class="hud-sector">Secteur I • Aube Brisée</span>
+          <span id="hud-timer-or-wave" class="hud-subinfo">Vague 1</span>
+        </div>
+
+        <div class="hud-group hud-group--right">
+          <button id="btn-hud-audio" class="icon-btn" type="button" title="Couper/Activer le son" aria-label="Son">🔊</button>
+          <button id="btn-hud-pause" class="icon-btn" type="button" title="Pause" aria-label="Pause">❚❚</button>
+        </div>
+      </header>
+
+      <!-- Jauges critiques -->
+      <div class="hud-gauges">
+        <div class="gauge">
+          <div class="gauge__head">
+            <span>FRACTURE TEMPORELLE</span>
+            <span id="gauge-fracture-pct">0%</span>
+          </div>
+          <div class="gauge__track">
+            <div id="gauge-fracture-fill" class="gauge__fill gauge__fill--danger" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="gauge">
+          <div class="gauge__head">
+            <span>CHALEUR DU BRASIER</span>
+            <span id="gauge-heat-pct">0%</span>
+          </div>
+          <div class="gauge__track">
+            <div id="gauge-heat-fill" class="gauge__fill gauge__fill--heat" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="gauge">
+          <div class="gauge__head">
+            <span>RÉSONANCE</span>
+            <span id="gauge-resonance-pct">0%</span>
+          </div>
+          <div class="gauge__track">
+            <div id="gauge-resonance-fill" class="gauge__fill gauge__fill--cyan" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bannière d'événement dynamique -->
+      <div id="hud-event-banner" class="event-banner hidden" role="status"></div>
+
+      <!-- Zone Canvas principale -->
+      <div class="canvas-wrapper">
+        <canvas id="game-canvas" class="game-canvas"></canvas>
+      </div>
+
+      <!-- Barre de contrôle (Clavier + Tactile mobile/tablette) -->
+      <footer class="hud-controls">
+        <div class="freq-selector" role="group" aria-label="Fréquences temporelles">
+          <button class="freq-btn freq-btn--dawn is-active" data-freq="dawn" type="button">
+            <span class="freq-symbol">◇</span>
+            <span class="freq-name">AUBE</span>
+            <kbd class="key-hint">1</kbd>
+          </button>
+          <button class="freq-btn freq-btn--eclipse" data-freq="eclipse" type="button">
+            <span class="freq-symbol">◈</span>
+            <span class="freq-name">ÉCLIPSE</span>
+            <kbd class="key-hint">2</kbd>
+          </button>
+          <button class="freq-btn freq-btn--zenith" data-freq="zenith" type="button">
+            <span class="freq-symbol">✦</span>
+            <span class="freq-name">ZÉNITH</span>
+            <kbd class="key-hint">3</kbd>
+          </button>
+        </div>
+
+        <div class="action-buttons">
+          <button id="btn-purge-heat" class="btn btn--secondary btn--compact" type="button">
+            <span>❄ Purger</span>
+            <kbd class="key-hint">Q</kbd>
+          </button>
+          <button id="btn-pulse" class="btn btn--gold btn--compact" disabled type="button">
+            <span>◎ Impulsion</span>
+            <kbd class="key-hint">Espace</kbd>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- MODALE : PAUSE -->
+    <div id="modal-pause" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal__card">
+        <h2 id="pause-title">Partie en Pause</h2>
+        <p class="hint-text">Le flux temporel est suspendu.</p>
+        <div class="modal__actions">
+          <button id="btn-resume" class="btn btn--primary" type="button">Reprendre</button>
+          <button id="btn-restart-pause" class="btn btn--secondary" type="button">Recommencer</button>
+          <button id="btn-quit-menu" class="btn btn--ghost" type="button">Menu Principal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE : FIN DE PARTIE (VICTOIRE / DÉFAITE) -->
+    <div id="modal-gameover" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="modal__card modal__card--wide">
+        <div id="gameover-badge" class="pill pill--gold">BILAN</div>
+        <h2 id="gameover-title">Fin de la Session</h2>
+        <p id="gameover-reason" class="gameover-reason"></p>
+
+        <div class="end-stats-grid">
+          <div class="stat-box">
+            <span class="stat-box__value" id="end-score">0</span>
+            <span class="stat-box__label">Score Final</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box__value" id="end-ether">+0</span>
+            <span class="stat-box__label">Éclats Gagnés</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box__value" id="end-stabilized">0</span>
+            <span class="stat-box__label">Fragments Accordés</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box__value" id="end-max-combo">x1.0</span>
+            <span class="stat-box__label">Combo Max</span>
+          </div>
+        </div>
+
+        <div id="end-new-unlocks" class="unlocks-box hidden"></div>
+
+        <div class="modal__actions modal__actions--row">
+          <button id="btn-play-again" class="btn btn--primary" type="button">Rejouer</button>
+          <button id="btn-go-upgrades" class="btn btn--secondary" type="button">Améliorations</button>
+          <button id="btn-gameover-menu" class="btn--ghost" type="button">Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE : CONFIRMATION -->
+    <div id="modal-confirm" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="modal__card">
+        <h2 id="confirm-title">Confirmation</h2>
+        <p id="confirm-message"></p>
+        <div class="modal__actions modal__actions--row">
+          <button id="btn-confirm-yes" class="btn btn--danger" type="button">Confirmer</button>
+          <button id="btn-confirm-no" class="btn--ghost" type="button">Annuler</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
