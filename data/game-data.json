@@ -1,0 +1,129 @@
+{
+  "modes": [
+    {
+      "id": "campaign",
+      "name": "Secteurs Temporels",
+      "badge": "Progression",
+      "description": "Stabilisez les vagues de Fragments pour sceller la Fracture du Secteur actif et débloquer le suivant."
+    },
+    {
+      "id": "rush",
+      "name": "Contre-la-Montre (90s)",
+      "badge": "Sprint",
+      "description": "90 secondes d'afflux soutenu : enchaînez les combos et Impulsions pour atteindre le score maximal."
+    },
+    {
+      "id": "zenith",
+      "name": "Zénith Infini",
+      "badge": "Survie",
+      "description": "La Fracture ne vous élimine qu'à 100%, mais la vitesse et la chaleur escaladent sans fin."
+    }
+  ],
+  "sectors": [
+    {
+      "id": 1,
+      "name": "Secteur I • Aube Brisée",
+      "goalStabilized": 18,
+      "spawnInterval": 1.65,
+      "fragmentSpeed": 82,
+      "heatGain": 7.5,
+      "fractureGain": 12,
+      "rewardEther": 25,
+      "accent": "#38e8ff"
+    },
+    {
+      "id": 2,
+      "name": "Secteur II • Éclipse de Cristal",
+      "goalStabilized": 28,
+      "spawnInterval": 1.38,
+      "fragmentSpeed": 102,
+      "heatGain": 9.5,
+      "fractureGain": 14,
+      "rewardEther": 45,
+      "accent": "#b77bff"
+    },
+    {
+      "id": 3,
+      "name": "Secteur III • Sablier Surchauffé",
+      "goalStabilized": 38,
+      "spawnInterval": 1.16,
+      "fragmentSpeed": 122,
+      "heatGain": 12.0,
+      "fractureGain": 16,
+      "rewardEther": 75,
+      "accent": "#ff7a3d"
+    },
+    {
+      "id": 4,
+      "name": "Secteur IV • Cœur du Zénith",
+      "goalStabilized": 50,
+      "spawnInterval": 0.98,
+      "fragmentSpeed": 142,
+      "heatGain": 14.0,
+      "fractureGain": 18,
+      "rewardEther": 120,
+      "accent": "#eab949"
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "ether_yield",
+      "name": "Extracteur d'Éther",
+      "description": "Augmente les Éclats d'Éther récoltés à chaque accord et fin de partie.",
+      "baseCost": 20,
+      "costStep": 18,
+      "maxLevel": 5,
+      "perLevelLabel": "+15% Éther"
+    },
+    {
+      "id": "heat_vent",
+      "name": "Dissipateur Cryo-Solaire",
+      "description": "Réduit la chaleur générée par les Fragments et améliore la purge du Brasier.",
+      "baseCost": 25,
+      "costStep": 20,
+      "maxLevel": 5,
+      "perLevelLabel": "-10% Chaleur"
+    },
+    {
+      "id": "resonance_dynamo",
+      "name": "Dynamo de Résonance",
+      "description": "Remplit plus rapidement la jauge d'Impulsion Temporelle lors des accords.",
+      "baseCost": 30,
+      "costStep": 22,
+      "maxLevel": 5,
+      "perLevelLabel": "+18% Résonance"
+    },
+    {
+      "id": "fracture_ward",
+      "name": "Bastion Chronologique",
+      "description": "Réduit les dégâts de Fracture subis lorsqu'un Fragment désaccordé atteint le Noyau.",
+      "baseCost": 35,
+      "costStep": 25,
+      "maxLevel": 5,
+      "perLevelLabel": "-12% Fracture"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "ch_stabilize_50",
+      "title": "Accorder 50 Fragments au total",
+      "target": 50,
+      "statKey": "totalStabilized",
+      "rewardEther": 30
+    },
+    {
+      "id": "ch_combo_8",
+      "title": "Atteindre un multiplicateur x5.0",
+      "target": 5.0,
+      "statKey": "bestCombo",
+      "rewardEther": 35
+    },
+    {
+      "id": "ch_pulses_10",
+      "title": "Déclencher 10 Impulsions Temporelles",
+      "target": 10,
+      "statKey": "totalPulses",
+      "rewardEther": 40
+    }
+  ]
+}
